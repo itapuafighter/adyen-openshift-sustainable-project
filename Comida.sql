@@ -15422,6 +15422,36 @@ INSERT INTO Alimentos_Sostenibilidad (Alimento, Sostenibilidad)
 VALUES ('Zumo de pomelo, 100%, recién exprimido', 5);
 
 
+CREATE TABLE IF NOT EXISTS Productos (
+    id INT AUTO_INCREMENT,
+    nombre VARCHAR(255),
+    descripcion TEXT,
+    precio DECIMAL(10,2),
+    imagen VARCHAR(255),
+    sostenibilidad INT,
+    PRIMARY KEY (id)
+);
+
+INSERT INTO Productos (nombre, descripcion, precio, imagen, sostenibilidad) VALUES 
+('Nueces Castellanas', 'Nueces de producción sostenible, ricas en omega-3', 8.99, 'Nueces (castellanas)', 5),
+('Nueces de Brasil', 'Nueces de Brasil de comercio justo y recolección sostenible', 9.99, 'Nueces de Brasil', 5),
+('Nueces de Macadamia', 'Macadamia premium de agricultura regenerativa', 12.99, 'Nueces de macadamia', 5),
+('Almendras sin Sal', 'Almendras naturales sin procesar de cultivo ecológico', 7.99, 'Almendras sin sal', 5),
+('Pistachos', 'Pistachos naturales de origen sostenible', 9.99, 'Pistachos', 5),
+('Avellanas', 'Avellanas frescas de producción local', 5.99, 'Avellanas', 3),
+('Cacahuetes sin Tostar', 'Cacahuetes naturales sin procesar', 3.99, 'Cacahuetes sin tostar', 3);
+
+CREATE TABLE IF NOT EXISTS Ordenes (
+    id INT AUTO_INCREMENT,
+    producto_id INT,
+    cantidad INT,
+    total DECIMAL(10,2),
+    estado VARCHAR(50) DEFAULT 'pendiente',
+    adyen_psp_reference VARCHAR(255),
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    FOREIGN KEY (producto_id) REFERENCES Productos(id)
+);
 
 
 
